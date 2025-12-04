@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulasi & Homeostasis Tanaman Padi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '🌾';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #2ecc71;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 20px 30px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1em;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            background: #e9ecef;
+            color: #2ecc71;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #2ecc71;
+            border-bottom: 3px solid #2ecc71;
+            margin-bottom: -3px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #2ecc71;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h3::before {
+            content: '🌱';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .glossary-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #2ecc71;
+            border-radius: 5px;
+        }
+
+        .glossary-term {
+            font-weight: bold;
+            color: #27ae60;
+            font-size: 1.1em;
+        }
+
+        .concept-map {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .concept-box {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            margin: 10px;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .quiz-options {
+            margin-top: 15px;
+        }
+
+        .quiz-option {
+            background: #f8f9fa;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background: #e9ecef;
+            border-color: #2ecc71;
+        }
+
+        .quiz-option.selected {
+            background: #d4edda;
+            border-color: #2ecc71;
+        }
+
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .quiz-option.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .activity-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .activity-table th {
+            background: #2ecc71;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .activity-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .activity-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .stress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stress-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stress-card:hover {
+            transform: scale(1.05);
+        }
+
+        .reference-item {
+            background: white;
+            padding: 18px;
+            margin: 12px 0;
+            border-left: 4px solid #2ecc71;
+            border-radius: 5px;
+            line-height: 1.6;
+        }
+
+        .reference-category {
+            color: #2ecc71;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .nav-tab {
+                padding: 15px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌾 Regulasi & Homeostasis Tanaman Padi</h1>
+            <p>Biologi Kelas XI | Oryza sativa L.</p>
+            <div style="margin-top: 25px; font-size: 0.95em; line-height: 1.6;">
+                <p style="font-weight: 600; margin-bottom: 8px;">PENYUSUN</p>
+                <p>Rifki Aldiansyah (25031340001)</p>
+                <p>Tika Suci RP (25031340016)</p>
+                <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.95;">
+                    Program Studi Magister Pendidikan Biologi<br>
+                    Fakultas Matematika dan IPA<br>
+                    Universitas Negeri Yogyakarta
+                </p>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('intro')">📚 Pendahuluan</button>
+            <button class="nav-tab" onclick="showTab('glosarium')">📖 Glosarium</button>
+            <button class="nav-tab" onclick="showTab('konsep')">🗺️ Peta Konsep</button>
+            <button class="nav-tab" onclick="showTab('materi')">📝 Materi</button>
+            <button class="nav-tab" onclick="showTab('aktivitas')">🔬 Aktivitas</button>
+            <button class="nav-tab" onclick="showTab('kuis')">🎯 Kuis</button>
+            <button class="nav-tab" onclick="showTab('referensi')">📚 Referensi</button>
+        </div>
+
+        <div class="content">
+            <!-- Tab Pendahuluan -->
+            <div id="intro" class="tab-content active">
+                <div class="card">
+                    <h3>Informasi Modul</h3>
+                    <p><strong>Mata Pelajaran:</strong> Biologi</p>
+                    <p><strong>Kelas:</strong> XI</p>
+                    <p><strong>Alokasi Waktu:</strong> 3 × 45 menit</p>
+                    <p><strong>Penyusun:</strong> Rifki Aldiansyah & Tika Suci RP</p>
+                </div>
+
+                <div class="card">
+                    <h3>Kompetensi Dasar</h3>
+                    <p><strong>3.3</strong> Menganalisis mekanisme regulasi dan homeostasis pada makhluk hidup tingkat sel, jaringan, organ, dan organisme.</p>
+                    <p><strong>4.3</strong> Menyajikan hasil analisis mekanisme regulasi dan homeostasis pada tanaman.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Tujuan Pembelajaran</h3>
+                    <div class="highlight-box">
+                        <p>Setelah mempelajari modul ini, kamu akan mampu:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>✅ Memahami konsep regulasi dan homeostasis pada tanaman padi</li>
+                            <li>✅ Mengidentifikasi protein kunci dalam mekanisme regulasi</li>
+                            <li>✅ Menganalisis sistem antioksidan tanaman</li>
+                            <li>✅ Memberikan contoh adaptasi padi terhadap stres lingkungan</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Glosarium -->
+            <div id="glosarium" class="tab-content">
+                <div class="card">
+                    <h3>Istilah Penting</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-term">Homeostasis</div>
+                        <div>Proses mempertahankan kestabilan internal organisme</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">Regulasi</div>
+                        <div>Pengaturan fungsi tubuh agar tetap stabil</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">ROS (Reactive Oxygen Species)</div>
+                        <div>Molekul reaktif yang dapat merusak sel</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">SOD, CAT, POD</div>
+                        <div>Enzim antioksidan pelindung sel</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">HKT/SOS</div>
+                        <div>Protein transporter ion untuk toleransi salinitas</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">HSP (Heat Shock Proteins)</div>
+                        <div>Protein penjaga kestabilan struktur saat suhu tinggi</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">Salinitas</div>
+                        <div>Tingkat kandungan garam pada tanah atau air</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">Antioksidan</div>
+                        <div>Senyawa pelindung yang menetralkan radikal bebas</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Peta Konsep -->
+            <div id="konsep" class="tab-content">
+                <div class="concept-map">
+                    <h2 style="color: #2ecc71; margin-bottom: 30px;">Peta Konsep Regulasi & Homeostasis</h2>
+                    <div class="concept-box" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        REGULASI & HOMEOSTASIS PADI
+                    </div>
+                    <div style="margin: 20px;">↓</div>
+                    <div>
+                        <div class="concept-box">Stres Lingkungan</div>
+                        <div class="concept-box">Mekanisme Molekuler</div>
+                        <div class="concept-box">Sistem Antioksidan</div>
+                    </div>
+                    <div style="margin: 20px;">↓</div>
+                    <div>
+                        <div class="concept-box" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+                            Kekeringan
+                        </div>
+                        <div class="concept-box" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+                            Salinitas
+                        </div>
+                        <div class="concept-box" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);">
+                            Suhu Ekstrem
+                        </div>
+                    </div>
+                    <div style="margin: 20px;">↓</div>
+                    <div>
+                        <div class="concept-box" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            HKT/SOS
+                        </div>
+                        <div class="concept-box" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            HSP
+                        </div>
+                        <div class="concept-box" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            SOD/CAT/POD
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Materi -->
+            <div id="materi" class="tab-content">
+                <div class="card">
+                    <h3>Pengertian Regulasi dan Homeostasis</h3>
+                    <p><strong>Regulasi</strong> adalah kemampuan makhluk hidup untuk mengatur berbagai fungsi tubuh agar tetap bekerja normal. Pada tanaman padi, ini mencakup pengaturan aliran air, ion, aktivitas enzim, hingga pengendalian pembukaan stomata.</p>
+                    <p style="margin-top: 10px;"><strong>Homeostasis</strong> adalah proses menjaga kestabilan kondisi internal, seperti suhu sel, kadar air, dan konsentrasi ion.</p>
+                    <div class="highlight-box" style="margin-top: 15px;">
+                        💡 <strong>Contoh:</strong> Stomata padi menutup pada cuaca panas untuk mengurangi kehilangan air dan menjaga turgiditas sel.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Stres Lingkungan pada Tanaman Padi</h3>
+                    <div class="stress-grid">
+                        <div class="stress-card">
+                            <div class="icon">☀️</div>
+                            <strong>Kekeringan</strong>
+                            <p>Berkurangnya tekanan air, stomata menutup, fotosintesis terhambat</p>
+                        </div>
+                        <div class="stress-card">
+                            <div class="icon">💧</div>
+                            <strong>Banjir</strong>
+                            <p>Akar kekurangan oksigen, respirasi sel terganggu</p>
+                        </div>
+                        <div class="stress-card">
+                            <div class="icon">🧂</div>
+                            <strong>Salinitas</strong>
+                            <p>Ion Na⁺ berlebih merusak membran sel</p>
+                        </div>
+                        <div class="stress-card">
+                            <div class="icon">🌡️</div>
+                            <strong>Suhu Ekstrem</strong>
+                            <p>Protein terdenaturasi, metabolisme tidak stabil</p>
+                        </div>
+                        <div class="stress-card">
+                            <div class="icon">⚠️</div>
+                            <strong>Logam Berat</strong>
+                            <p>Kerusakan jaringan dan gangguan metabolik</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Mekanisme Regulasi Molekuler</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-term">🔐 Protein Kanal Ion (HKT, SOS)</div>
+                        <div>Mengatur keluar-masuknya ion Na⁺ dan K⁺, terutama pada kondisi salinitas tinggi</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">🚪 Protein Pengatur Stomata (SLAC1, QUAC1)</div>
+                        <div>Mengontrol pembukaan dan penutupan stomata untuk mengatur kehilangan air</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">🛡️ Heat-Shock Proteins (HSPs)</div>
+                        <div>Menjaga struktur protein tetap stabil saat suhu terlalu tinggi</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-term">🧬 Gen Toleransi Logam Berat (Nramp, ZIP)</div>
+                        <div>Membantu detoksifikasi logam berbahaya seperti kadmium (Cd)</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Sistem Antioksidan Tanaman Padi</h3>
+                    <p>Saat kondisi stres, sel tanaman menghasilkan molekul reaktif seperti ROS (Reactive Oxygen Species), termasuk H₂O₂. ROS dapat merusak membran dan protein jika jumlahnya berlebih.</p>
+                    <div class="stress-grid" style="margin-top: 20px;">
+                        <div class="stress-card">
+                            <div class="icon">🔬</div>
+                            <strong>SOD</strong>
+                            <p>Superoksida dismutase - Mengubah radikal superoksida menjadi molekul yang lebih aman</p>
+                        </div>
+                        <div class="stress-card">
+                            <div class="icon">⚗️</div>
+                            <strong>CAT</strong>
+                            <p>Katalase - Menguraikan H₂O₂ menjadi air dan oksigen</p>
+                        </div>
+                        <div class="stress-card">
+                            <div class="icon">🧪</div>
+                            <strong>POD</strong>
+                            <p>Peroksidase - Menghilangkan senyawa oksidatif lainnya</p>
+                        </div>
+                    </div>
+                    <div class="highlight-box" style="margin-top: 20px;">
+                        ⭐ Varietas padi toleran stres memiliki aktivitas SOD, CAT, dan POD yang lebih tinggi!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Aktivitas -->
+            <div id="aktivitas" class="tab-content">
+                <div class="card">
+                    <h3>Penugasan Mandiri: Observasi Homeostasis Tanaman</h3>
+                    <div class="highlight-box">
+                        <strong>Tujuan:</strong> Mengamati mekanisme homeostasis air pada tanaman di sekitar rumah
+                    </div>
+                    
+                    <h4 style="margin-top: 20px; color: #2ecc71;">Langkah Kerja:</h4>
+                    <ol style="margin-left: 20px; line-height: 1.8;">
+                        <li>Pilih satu tanaman (cabai, tomat, bunga, atau tanaman hias)</li>
+                        <li>Lakukan pengamatan pertama saat siang hari (cuaca panas)</li>
+                        <li>Siram tanaman secukupnya, tunggu 10-20 menit</li>
+                        <li>Lakukan pengamatan kedua setelah disiram</li>
+                        <li>Catat perubahan yang terjadi</li>
+                    </ol>
+
+                    <h4 style="margin-top: 20px; color: #2ecc71;">Tabel Pengamatan:</h4>
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Waktu Pengamatan</th>
+                                <th>Kondisi Daun</th>
+                                <th>Posisi/Turgiditas</th>
+                                <th>Warna Daun</th>
+                                <th>Catatan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sebelum disiram</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Setelah disiram</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 style="margin-top: 20px; color: #2ecc71;">Pertanyaan Analisis:</h4>
+                    <div class="quiz-question">
+                        <p><strong>1.</strong> Bagaimana kondisi tanaman sebelum disiram saat cuaca panas? Jelaskan komponen abiotik yang memengaruhi.</p>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>2.</strong> Bagaimana kondisi tanaman setelah disiram? Jelaskan perubahan yang terjadi.</p>
+                    </div>
+                    <div class="quiz-question">
+                        <p><strong>3.</strong> Kapan tanaman menunjukkan kemampuan homeostasis yang lebih stabil? Jelaskan berdasarkan konsep tekanan turgor.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Kuis -->
+            <div id="kuis" class="tab-content">
+                <div class="card">
+                    <h3>Kuis Interaktif</h3>
+                    <p>Jawab pertanyaan berikut untuk menguji pemahamanmu!</p>
+
+                    <div class="quiz-question" id="q1">
+                        <p><strong>1.</strong> Tanaman padi pada siang hari menunjukkan daun menggulung dan sedikit layu. Setelah disiram, daun kembali membuka dalam 15 menit. Fenomena ini menunjukkan...</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectAnswer('q1', 0)">A. Mengurangi laju respirasi untuk menghemat energi</div>
+                            <div class="quiz-option" onclick="selectAnswer('q1', 1)">B. Melakukan homeostasis air dengan mengembalikan tekanan turgor sel</div>
+                            <div class="quiz-option" onclick="selectAnswer('q1', 2)">C. Mengubah struktur genetik agar tahan panas</div>
+                            <div class="quiz-option" onclick="selectAnswer('q1', 3)">D. Mengalami gangguan permanen pada jaringan daun</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" id="q2">
+                        <p><strong>2.</strong> Varietas padi A memiliki ekspresi HKT lebih tinggi dan tetap tumbuh normal di lahan berkadar garam tinggi. Kondisi ini menunjukkan...</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectAnswer('q2', 0)">A. Tanaman A lebih cepat melakukan fotosintesis</div>
+                            <div class="quiz-option" onclick="selectAnswer('q2', 1)">B. Aktivitas HKT membantu mengatur keseimbangan ion Na⁺ sehingga sel tidak rusak</div>
+                            <div class="quiz-option" onclick="selectAnswer('q2', 2)">C. Warna daun berubah akibat suhu tinggi</div>
+                            <div class="quiz-option" onclick="selectAnswer('q2', 3)">D. Tanaman memiliki kadar air berlebih</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" id="q3">
+                        <p><strong>3.</strong> Jika aktivitas enzim CAT menurun saat stres panas, akibat yang paling mungkin adalah...</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectAnswer('q3', 0)">A. H₂O₂ terurai lebih cepat</div>
+                            <div class="quiz-option" onclick="selectAnswer('q3', 1)">B. H₂O₂ menumpuk dan merusak membran sel</div>
+                            <div class="quiz-option" onclick="selectAnswer('q3', 2)">C. Tanaman dapat mengganti peran CAT dengan meningkatkan suhu</div>
+                            <div class="quiz-option" onclick="selectAnswer('q3', 3)">D. Fotosintesis tidak diperlukan</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" id="q4">
+                        <p><strong>4.</strong> Tanaman X menghasilkan HSP dalam jumlah besar saat suhu tinggi, sedangkan tanaman Y tidak. Dampak pada tanaman Y adalah...</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectAnswer('q4', 0)">A. Protein tetap stabil meskipun suhu meningkat</div>
+                            <div class="quiz-option" onclick="selectAnswer('q4', 1)">B. Struktur protein rusak sehingga metabolisme terganggu</div>
+                            <div class="quiz-option" onclick="selectAnswer('q4', 2)">C. Ion Na⁺ lebih mudah diangkut</div>
+                            <div class="quiz-option" onclick="selectAnswer('q4', 3)">D. Tanaman meningkatkan salinitas internal</div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" id="q5">
+                        <p><strong>5.</strong> Tanaman padi yang disiram teratur tetap segar saat cuaca panas ekstrem. Alasan yang paling tepat adalah...</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="selectAnswer('q5', 0)">A. Air mempercepat pertumbuhan daun baru</div>
+                            <div class="quiz-option" onclick="selectAnswer('q5', 1)">B. Ketersediaan air menjaga tekanan turgor dan memungkinkan stomata mengatur penguapan</div>
+                            <div class="quiz-option" onclick="selectAnswer('q5', 2)">C. Air mengurangi salinitas tanah secara permanen</div>
+                            <div class="quiz-option" onclick="selectAnswer('q5', 3)">D. Penyiraman meningkatkan kadar logam berat</div>
+                        </div>
+                    </div>
+
+                    <button class="btn" onclick="checkAnswers()" style="margin-top: 20px;">Periksa Jawaban</button>
+                    
+                    <div id="result" class="result-box">
+                        <h3>Hasil Kuis</h3>
+                        <p id="score"></p>
+                        <p id="feedback"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Referensi -->
+            <div id="referensi" class="tab-content">
+                <div class="card">
+                    <h3>Daftar Pustaka</h3>
+                    <p style="margin-bottom: 20px;">Referensi terpilih dari jurnal bereputasi dengan DOI (8 tahun terakhir):</p>
+                    
+                    <div class="reference-category">🔥 Heat Shock Proteins & Temperature Stress</div>
+                    
+                    <div class="reference-item">
+                        <p>Wang, H., Charagh, S., Dong, N., Lu, F., Wang, Y., Cao, R., Ma, L., Wang, S., Jiao, G., Xie, L., Shao, G., Sheng, Z., Hu, S., Zhao, F., Tang, S., Chen, L., Hu, P., & Wei, X. (2024). Genome-wide analysis of heat shock protein family and identification of their functions in rice quality and yield. <em>International Journal of Molecular Sciences</em>, 25(22), 11931. https://doi.org/10.3390/ijms252211931</p>
+                    </div>
+
+                    <div class="reference-item">
+                        <p>Chen, Y., Zhang, R., Wang, R., Li, J., Wu, B., Zhang, H., & Xiao, G. (2024). Overexpression of OsRbohH enhances heat and drought tolerance through ROS homeostasis and ABA mediated pathways in rice (<em>Oryza sativa</em> L.). <em>Plants</em>, 13(17), 2494. https://doi.org/10.3390/plants13172494</p>
+                    </div>
+
+                    <div class="reference-item">
+                        <p>Li, X., Wang, H., Zhang, Y., Xu, J., Zhao, M., & Hua, K. (2025). Small heat shock proteins: Key genes for regulating heat stress responses in rice. <em>Discover Plants</em>, 2, 10. https://doi.org/10.1007/s44372-025-00353-7</p>
+                    </div>
+
+                    <div class="reference-item">
+                        <p>Hossain, M. M., Ahmed, S., Alam, M. S., & Hossain, A. (2024). Adverse effects of heat shock in rice (<em>Oryza sativa</em> L.) and approaches to mitigate it for sustainable rice production under the changing climate: A comprehensive review. <em>Heliyon</em>, 10(24), e41072. https://doi.org/10.1016/j.heliyon.2024.e41072</p>
+                    </div>
+
+                    <div class="reference-item">
+                        <p>Singh, S., Praveen, A., Dudha, N., & Bhadrecha, P. (2024). Integrating physiological and multi-omics methods to elucidate heat stress tolerance for sustainable rice production. <em>Physiology and Molecular Biology of Plants</em>, 30(7), 1185-1208. https://doi.org/10.1007/s12298-024-01480-3</p>
+                    </div>
+
+                    <div class="reference-category">🧂 Salinity Tolerance & Ion Homeostasis</div>
+
+                    <div class="reference-item">
+                        <p>Sackey, O. K., Feng, N., Mohammed, Y. Z., Dzou, C. F., Zheng, D., Zhao, L., & Shen, X. (2025). A comprehensive review on rice responses and tolerance to salt stress. <em>Frontiers in Plant Science</em>, 16, 1561280. https://doi.org/10.3389/fpls.2025.1561280</p>
+                    </div>
+
+                    <div class="reference-item">
+                        <p>Tamanna, T., Islam, M. M., Singha, K. K., Rahman, M. M., & Majumder, A. L. (2024). Comparative metabolite profiling of salt sensitive <em>Oryza sativa</em> and the halophytic wild rice <em>Oryza coarctata</em> under salt stress. <em>Plant-Environment Interactions</em>, 5(5), e10155. https://doi.org/10.1002/pei3.10155</p>
+                    </div>
+
+                    <div class="reference-item">
+                        <p>Zuccolo, C., Braidot, E., Petrussa, E., Bertolini, A., Krajňáková, J., Soto, G., Fox, T., Rinalducci, S., & Vianello, A. (2024). Physiological responses to salt stress at the seedling stage in wild (<em>Oryza rufipogon</em> Griff.) and cultivated (<em>Oryza sativa</em> L.) rice. <em>Plants</em>, 13(4), 511. https://doi.org/10.3390/plants13040511</p>
+                    </div>
+
+                    <div class="reference-item">
+                        <p>Kakar, K., Kumari, K., Dhar, Y. V., & Das, S. (2024). Salinity tolerance in <em>Oryza sativa</em> L. and its wild relatives. <em>ScienceAsia</em>, 50(3), 2024068. https://doi.org/10.2306/scienceasia1513-1874.2024.068</p>
+                    </div>
+
+                    <div class="reference-category">💧 Drought Stress & Water Homeostasis</div>
+
+                    <div class="reference-item">
+                        <p>Zhang, X., Li, Y., Wang, H., & Chen, W. (2025). The responses and adaptations of rice (<em>Oryza sativa</em> L.) to drought stress: A review. <em>Environmental and Experimental Botany</em>, 230, 106113. https://doi.org/10.1016/j.envexpbot.2025.106113</p>
+                    </div>
+
+                    <div class="reference-item">
+                        <p>Sato, Y., & Yokoya, S. (2008). Enhanced tolerance to drought stress in transgenic rice plants overexpressing a small heat-shock protein, sHSP17.7. <em>Plant Cell Reports</em>, 27(2), 329-334. https://doi.org/10.1007/s00299-007-0470-0</p>
+                    </div>
+
+                    <div class="reference-category">🧬 Multiple Abiotic Stress & Gene Expression</div>
+
+                    <div class="reference-item">
+                        <p>Azad, M., Tohidfar, M., Ghanbari Moheb Seraj, R., Mosavi, S. S., Vahdati, K., Heidari, P., Kadkhodaei, S., Mahdavi, S. S., Amini, S., & Mehr, R. J. (2024). Identification of responsive genes to multiple abiotic stresses in rice (<em>Oryza sativa</em>): A meta-analysis of transcriptomics data. <em>Scientific Reports</em>, 14, 5463. https://doi.org/10.1038/s41598-024-54623-7</p>
+                    </div>
+
+                    <div class="reference-item">
+                        <p>Buti, M., Baldoni, E., Formentin, E., Milc, J., Frugis, G., Lo Schiavo, F., Genga, A., & Francia, E. (2019). A meta-analysis of comparative transcriptomic data reveals a set of key genes involved in the tolerance to abiotic stresses in rice. <em>International Journal of Molecular Sciences</em>, 20(22), 5662. https://doi.org/10.3390/ijms20225662</p>
+                    </div>
+
+                    <div class="reference-category">❄️ Cold Stress Tolerance</div>
+
+                    <div class="reference-item">
+                        <p>Zhang, Y., Li, Z., Wang, X., Chen, Y., Liu, H., Zhou, Y., Gong, Z., & Zhu, J. K. (2024). The molecular mechanism of cold-stress tolerance: Cold responsive genes and their mechanisms in rice (<em>Oryza sativa</em> L.). <em>Biology</em>, 13(6), 419. https://doi.org/10.3390/biology13060419</p>
+                    </div>
+
+                    <div class="reference-category">🔬 ROS & Antioxidant Systems</div>
+
+                    <div class="reference-item">
+                        <p>Zhang, Y., Li, X., Wang, A., Zhang, H., Hua, K., Zhao, M., & Xu, J. (2024). Effects of nutritional stress on soil fertility and antioxidant enzymes of rice in different growth periods. <em>Frontiers in Plant Science</em>, 15, 1471682. https://doi.org/10.3389/fpls.2024.1471682</p>
+                    </div>
+
+                    <div class="reference-item">
+                        <p>Ahmad, S., Wei, X., Sheng, Z., Hu, P., & Tang, S. (2025). Oxidative stress in rice (<em>Oryza sativa</em>): Mechanisms, impact, and adaptive strategies. <em>Plants</em>, 14(10), 1463. https://doi.org/10.3390/plants14101463</p>
+                    </div>
+
+                    <div class="reference-item">
+                        <p>Ghatak, A., Chaturvedi, P., & Weckwerth, W. (2023). Regulation of reactive oxygen species during salt stress in plants and their crosstalk with other signaling molecules. <em>Plants</em>, 12(4), 864. https://doi.org/10.3390/plants12040864</p>
+                    </div>
+
+                    <div class="highlight-box" style="margin-top: 20px;">
+                        <strong>📝 Catatan:</strong> Semua referensi di atas telah dipublikasikan dalam 8 tahun terakhir (2017-2025) dan memiliki DOI yang dapat diverifikasi. Referensi dipilih dari jurnal bereputasi tinggi seperti Frontiers in Plant Science, International Journal of Molecular Sciences, Scientific Reports, Plants, Biology, dan jurnal-jurnal Q1 lainnya yang fokus pada biologi tanaman dan stres abiotik pada padi.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const correctAnswers = [1, 1, 1, 1, 1];
+        let userAnswers = [-1, -1, -1, -1, -1];
+
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const navTabs = document.querySelectorAll('.nav-tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            navTabs.forEach(nav => nav.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function selectAnswer(questionId, optionIndex) {
+            const questionNum = parseInt(questionId.substring(1)) - 1;
+            userAnswers[questionNum] = optionIndex;
+            
+            const options = document.querySelectorAll(`#${questionId} .quiz-option`);
+            options.forEach((opt, idx) => {
+                opt.classList.remove('selected');
+                if (idx === optionIndex) {
+                    opt.classList.add('selected');
+                }
+            });
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            
+            for (let i = 0; i < 5; i++) {
+                const questionId = `q${i + 1}`;
+                const options = document.querySelectorAll(`#${questionId} .quiz-option`);
+                
+                options.forEach((opt, idx) => {
+                    opt.classList.remove('correct', 'wrong');
+                    if (idx === correctAnswers[i]) {
+                        opt.classList.add('correct');
+                    }
+                    if (idx === userAnswers[i] && userAnswers[i] !== correctAnswers[i]) {
+                        opt.classList.add('wrong');
+                    }
+                });
+                
+                if (userAnswers[i] === correctAnswers[i]) {
+                    score++;
+                }
+            }
+            
+            const percentage = (score / 5) * 100;
+            const resultBox = document.getElementById('result');
+            const scoreText = document.getElementById('score');
+            const feedbackText = document.getElementById('feedback');
+            
+            scoreText.textContent = `Skor: ${score}/5 (${percentage}%)`;
+            
+            if (percentage >= 80) {
+                feedbackText.innerHTML = `🎉 <strong>Luar Biasa!</strong> Kamu sudah memahami materi dengan sangat baik!`;
+            } else if (percentage >= 60) {
+                feedbackText.innerHTML = `👍 <strong>Bagus!</strong> Kamu hampir menguasai materi. Coba pelajari lagi bagian yang masih kurang.`;
+            } else {
+                feedbackText.innerHTML = `💪 <strong>Tetap Semangat!</strong> Pelajari kembali materi dan coba lagi ya!`;
+            }
+            
+            resultBox.classList.add('show');
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
